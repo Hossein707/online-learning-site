@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@font-face {
+  font-family: "vazir";
+  src:
+    url("./fonts/Vazir.eot") format("eot"),
+    url("./fonts/Vazir.ttf") format("ttf"),
+    url("./fonts/Vazir.woff") format("woff"),
+    url("./fonts/Vazir.woff2") format("woff2");
+}
+
+html {
+  font-family: vazir;
+  scroll-behavior: smooth;
+}
+
+
+
+@keyframes rotator {
+
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+
+  25%,
+  45% {
+    transform: rotate(90deg);
+  }
+
+  50%,
+  70% {
+    transform: rotate(180deg);
+  }
+
+  75%,
+  95% {
+    transform: rotate(270deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotator {
+  animation: rotator 16s ease-out infinite;
+}
+
+
+
+@media(min-width:1024px) {
+  .split {
+    transform: rotateZ(180deg);
+    direction: ltr;
+  }
+}
+
+
+.split {
+  direction: ltr;
+}
+
+
+
+
+
+
+
+.reverse {
+  direction: ltr;
+}
+
+.dark {
+  background-color: #151515;
+}
+
+.active {
+
+  @apply bg-primary text-white rounded-full visible dark:bg-dark-bg2;
+
+}
+
+/* .exp-active {
+  left: 24px;
+  opacity: 1;
+} */
+
+.input-error-message {
+  color: rgb(195, 24, 24);
+  font-size: 0.9rem;
+  margin-top: -6px;
+  margin-bottom: 5px;
+}
+
+.admin-form {
+  @apply border-2 border-primary py-3 px-3 my-0 mx-2 rounded
+}
+
+.myinput {
+  @apply block w-full py-1 px-3 mx-0 mt-1 mb-3 text-sm text-light-dark border border-primary rounded focus:outline-primary
+}
+
+.mylabel {
+  @apply dark:text-light-bg2
+}
+
+.btn {
+  @apply inline-block py-1 px-3 text-sm font-medium cursor-pointer rounded text-white transition-all hover:scale-110
+}
+
+@layer base {
+
+  td,
+  th {
+    @apply border border-border-color p-2;
+  }
+
+  tr {
+    @apply [&>tbody>*:nth-child(even)]:bg-tr-table-color hover:bg-neutral-200 dark:hover:bg-light-black;
+  }
+
+
+  th {
+    @apply py-2 bg-emerald-500 text-white;
+  }
+
+  .deactive-clip-path {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+
+  .active-clip-path {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+
+  }
+
+  @screen md {
+    .deactive-clip-path {
+      clip-path: none;
+    }
+
+    .active-clip-path {
+      clip-path: none
+    }
+  }
+}
